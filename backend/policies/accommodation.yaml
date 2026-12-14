@@ -1,0 +1,21 @@
+# Accommodations are restricted to the accessibility officer (FR-AP-AC-04, BR-AP-11).
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: accommodation
+  rules:
+    - name: officer-manages
+      actions: [read, create, update, decide, read_restricted]
+      effect: EFFECT_ALLOW
+      roles: [accessibility_officer]
+    - name: exams-office-sees-effects-only
+      actions: [read_effects]
+      effect: EFFECT_ALLOW
+      roles: [exam_officer, invigilator, accessibility_officer]
+    - name: student-requests-own
+      actions: [request, view_own]
+      effect: EFFECT_ALLOW
+      roles: [student]
+      condition:
+        match:
+          expr: request.resource.attr.student_id == request.principal.attr.student_id

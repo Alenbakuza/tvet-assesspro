@@ -1,0 +1,13 @@
+# Blind marking (BR-AP-05): a marker works only on their own assignments.
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: marking_assignment
+  rules:
+    - name: own-assignments
+      actions: [read, mark, complete, suggestion]
+      effect: EFFECT_ALLOW
+      roles: [marker, lecturer, moderator, hod]
+      condition:
+        match:
+          expr: request.resource.attr.marker_id == request.principal.id

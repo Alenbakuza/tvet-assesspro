@@ -1,0 +1,31 @@
+# Paper confidentiality and approval (FR-AP-BP-06, BP-08, BR-AP-02).
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: paper
+  rules:
+    - name: authors-edit-and-view-content
+      actions: [read, view_content, edit, submit, export]
+      effect: EFFECT_ALLOW
+      roles: [lecturer]
+      condition:
+        match:
+          expr: request.resource.attr.subject_id in request.principal.attr.subject_ids
+    - name: assigned-moderators
+      actions: [read, view_content, moderate, export]
+      effect: EFFECT_ALLOW
+      roles: [moderator, external_moderator]
+      condition:
+        match:
+          expr: request.principal.id in request.resource.attr.moderator_ids
+    - name: hod-approves-department
+      actions: [read, view_content, hod_approve, export]
+      effect: EFFECT_ALLOW
+      roles: [hod]
+      condition:
+        match:
+          expr: request.resource.attr.department == request.principal.attr.department
+    - name: exam-officer-controls-release
+      actions: [read, release, export, break_glass]
+      effect: EFFECT_ALLOW
+      roles: [exam_officer]

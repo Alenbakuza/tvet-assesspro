@@ -1,0 +1,171 @@
+/*
+ * AssessPro design tokens (spec 9.2). Components use semantic tokens only
+ * (bg-surface, text-muted, bg-primary…), never raw palette values, so the college
+ * can re-brand by changing this file. Contrast pairs meet WCAG 2.2 AA (4.5:1 text, 3:1 UI).
+ */
+@theme {
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #e6f4f2;
+  --color-on-primary: #ffffff;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-sunken: #e2e8f0;
+  --color-canvas: #f8fafc;
+  --color-border: #cbd5e1;
+  --color-border-strong: #94a3b8;
+
+  --color-text: #0f172a;
+  --color-muted: #475569;
+  --color-subtle: #64748b;
+
+  --color-success: #15803d;
+  --color-success-soft: #e7f6ec;
+  --color-warning: #9a5b00;
+  --color-warning-soft: #fff4dc;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdecec;
+  --color-info: #0369a1;
+  --color-info-soft: #e5f2fa;
+
+  --color-highlight: #ea580c;
+  --color-highlight-soft: #fff1e8;
+  --color-on-highlight: #000000;
+  --color-focus: #f5b301;
+
+  /* Brand: deep navy to teal. Used for the sidebar brand, hero banners and progress. */
+  --color-brand-900: #0f172a;
+  --color-brand-700: #0f766e;
+  --color-accent: #14b8a6;
+  --color-accent-soft: #e0f7f4;
+  --color-sidebar: #0f172a;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-active: #1e293b;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-raised: 0 12px 32px -12px rgb(16 24 40 / 0.25);
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-console: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color: var(--color-text);
+    background: var(--color-canvas);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-canvas);
+  }
+  /* Visible focus for keyboard users on every interactive element (WCAG 2.4.7 / 2.4.11). */
+  button:not(:disabled), [role="button"], a, summary, select, label[for] { cursor: pointer; }
+  .tabular-nums { font-family: var(--font-mono); font-feature-settings: "tnum"; letter-spacing: -0.01em; }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: #2dd4bf;
+    --color-primary-hover: #5eead4;
+    --color-primary-soft: #0d3330;
+    --color-on-primary: #042f2e;
+    --color-surface: #111827;
+    --color-surface-muted: #1a2332;
+    --color-surface-sunken: #0b1220;
+    --color-canvas: #0a0f1a;
+    --color-border: #273449;
+    --color-border-strong: #475569;
+    --color-text: #e2e8f0;
+    --color-muted: #a3b1c4;
+    --color-subtle: #8291a7;
+    --color-success: #5cc685;
+    --color-success-soft: #123222;
+    --color-warning: #f0c050;
+    --color-warning-soft: #352a0d;
+    --color-danger: #f2877d;
+    --color-danger-soft: #3a1714;
+    --color-info: #38bdf8;
+    --color-info-soft: #0c2a3d;
+    --color-accent: #2dd4bf;
+    --color-accent-soft: #0d3330;
+    --color-sidebar: #070b14;
+    --color-sidebar-active: #162033;
+    --color-highlight: #fb923c;
+    --color-highlight-soft: #3a1d0b;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}
+
+:root[data-theme="dark"] {
+    --color-primary: #2dd4bf;
+    --color-primary-hover: #5eead4;
+    --color-primary-soft: #0d3330;
+    --color-on-primary: #042f2e;
+    --color-surface: #111827;
+    --color-surface-muted: #1a2332;
+    --color-surface-sunken: #0b1220;
+    --color-canvas: #0a0f1a;
+    --color-border: #273449;
+    --color-border-strong: #475569;
+    --color-text: #e2e8f0;
+    --color-muted: #a3b1c4;
+    --color-subtle: #8291a7;
+    --color-success: #5cc685;
+    --color-success-soft: #123222;
+    --color-warning: #f0c050;
+    --color-warning-soft: #352a0d;
+    --color-danger: #f2877d;
+    --color-danger-soft: #3a1714;
+    --color-info: #38bdf8;
+    --color-info-soft: #0c2a3d;
+    --color-accent: #2dd4bf;
+    --color-accent-soft: #0d3330;
+    --color-sidebar: #070b14;
+    --color-sidebar-active: #162033;
+    --color-highlight: #fb923c;
+    --color-highlight-soft: #3a1d0b;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.bg-brand-gradient {
+  background: radial-gradient(90% 120% at 100% 0%, rgb(20 184 166 / 0.35) 0%, transparent 60%), radial-gradient(60% 80% at 0% 100%, rgb(234 88 12 / 0.18) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #fff;
+}
+
+/* Question and memo content written in the rich-text editor (stems, options, memos, answers). */
+.rich { line-height: 1.6; overflow-wrap: anywhere; }
+.rich > * + * { margin-top: 0.6em; }
+.rich ul { list-style: disc; padding-left: 1.4em; }
+.rich ol { list-style: decimal; padding-left: 1.4em; }
+.rich table { border-collapse: collapse; margin: 0.5em 0; }
+.rich th, .rich td { border: 1px solid var(--color-border); padding: 0.35em 0.6em; text-align: left; }
+.rich img { max-width: 100%; height: auto; border-radius: 6px; }
+.rich code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92em; background: var(--color-surface-muted); padding: 0.1em 0.3em; border-radius: 4px; }
+.rich sup, .rich sub { line-height: 0; }
+.rich mark { background: color-mix(in oklab, var(--color-warning) 30%, transparent); color: inherit; border-radius: 2px; }
+.rich[contenteditable]:focus { outline: none; }
+.rich[contenteditable]:empty::before { content: attr(data-placeholder); color: var(--color-subtle); }

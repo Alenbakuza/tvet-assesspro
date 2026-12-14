@@ -1,0 +1,22 @@
+# Administration (FR-AP-AD). Administrators configure but have no exam content access by default.
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: admin
+  rules:
+    - name: administrators
+      actions: [manage_settings, manage_venues, manage_seb, manage_grade_scales, manage_calendar, read_audit, manage_staff]
+      effect: EFFECT_ALLOW
+      roles: [administrator]
+    - name: exams-office
+      actions: [manage_venues, manage_grade_scales, manage_calendar, read_audit]
+      effect: EFFECT_ALLOW
+      roles: [exam_officer]
+    - name: audit-readers
+      actions: [read_audit]
+      effect: EFFECT_ALLOW
+      roles: [hod, information_officer]
+    - name: privacy
+      actions: [privacy_requests]
+      effect: EFFECT_ALLOW
+      roles: [information_officer]

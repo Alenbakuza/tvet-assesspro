@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ subject.code }} {{ assessment.name }}</title>
+<style>
+{% include "base.css" %}
+{% if variant == "large_print" %} html { font-size: 16pt; line-height: 1.6; } h1 { font-size: 22pt; } {% endif %}
+.watermark { position: fixed; top: 45%; left: -10mm; right: -10mm; text-align: center; transform: rotate(-30deg); font-size: 22pt;
+  color: rgba(220, 38, 38, 0.10); font-weight: 700; z-index: -1; }
+.q { margin: 0 0 6mm; page-break-inside: avoid; } .q .head { display: flex; justify-content: space-between; font-weight: 700; }
+.marks { font-weight: 400; color: #334155; white-space: nowrap; }
+.opt { margin: 1mm 0 1mm 6mm; } .opt b { display: inline-block; width: 6mm; }
+.lines { border-bottom: 0.4pt solid #94A3B8; height: 8mm; }
+.memo { background: #F0FDFA; border-left: 2pt solid #0F766E; padding: 2mm 3mm; margin-top: 2mm; font-size: 9.5pt; }
+.stimulus { background: #F8FAFC; border: 0.4pt solid #CBD5E1; padding: 3mm; margin-bottom: 4mm; }
+.instructions { border: 0.6pt solid #CBD5E1; padding: 3mm 4mm; margin-bottom: 6mm; }
+</style></head>
+<body>
+<div class="watermark" aria-hidden="true">{{ watermark }}</div>
+<div class="brand">
+  <div><div class="college">{{ college_name }}</div>
+    <h1>{{ subject.code }} {{ subject.name }}</h1>
+    <div>{{ assessment.name }}{% if variant == "memo" %} · <strong>Memorandum</strong>{% endif %}</div></div>
+  <div class="small muted" style="text-align:right">
+    Total: {{ "%g" % assessment.total_marks }} marks<br>
+    {% if assessment.duration_min %}Time: {{ assessment.duration_min }} minutes<br>{% endif %}
+    Version {{ version.version }}<br><span class="ref">{{ reference }}</span>
+  </div>
+</div>
+{% if version.instructions_html and variant != "memo" %}
+<div class="instructions"><strong>Instructions</strong>{{ version.instructions_html | safe }}
+{% if version.permitted_tools %}<p class="small">Permitted: {{ version.permitted_tools | join(", ") | replace("_", " ") }}</p>{% endif %}</div>
+{% endif %}
+{% set ns = namespace(section=None, set=None) %}
+{% for it in items %}
+  {% if it.section and it.section != ns.section %}<h2>{{ it.section }}</h2>{% set ns.section = it.section %}{% endif %}
+  {% if it.set_id and it.set_id != ns.set %}<div class="stimulus"><strong>{{ it.set_title or "Read the following" }}</strong>{{ (it.set_stimulus or "") | safe }}</div>{% set ns.set = it.set_id %}{% endif %}
+  <div class="q">
+    <div class="head"><span>Question {{ loop.index }}</span><span class="marks">({{ "%g" % it.marks }})</span></div>
+    <div>{{ it.stem_html | safe }}</div>
+    {% for o in it.options %}<div class="opt"><b>{{ o.label }}</b>{{ o.body_html | safe }}{% if variant == "memo" and o.is_correct %} ✓{% endif %}</div>{% endfor %}
+    {% if it.matching %}<table><tr><th>Column A</th><th>Column B</th></tr>
+      {% for i in range(it.matching.left | length) %}<tr><td>{{ loop.index }}. {{ it.matching.left[i] }}</td><td>{{ "ABCDEFGHIJ"[i] }}. {{ it.matching.right[i] }}</td></tr>{% endfor %}</table>{% endif %}
+    {% if variant != "memo" and it.item_type in ("short", "long", "calculation", "numeric", "fill_blank") %}
+      {% for _ in range(10 if it.item_type == "long" else 3) %}<div class="lines"></div>{% endfor %}{% endif %}
+    {% if variant == "memo" %}<div class="memo">
+      {% if it.key %}{% for k, v in it.key.items() %}<div><strong>{{ k | replace("_", " ") | capitalize }}:</strong> {{ v }}</div>{% endfor %}{% endif %}
+      {% if it.explanation %}<div>{{ it.explanation }}</div>{% endif %}</div>{% endif %}
+  </div>
+{% endfor %}
+<p class="small muted">Generated {{ generated_at.strftime("%Y/%m/%d %H:%M") }} UTC. Copies are watermarked and every export is logged.</p>
+</body></html>

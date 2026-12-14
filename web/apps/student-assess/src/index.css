@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@assess/ui/tokens.css";
+@source "../../../packages/ui/src";
+@source "../../../packages/auth/src";
+
+/* Students use the device font: it loads instantly on low-end phones and lab machines. */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

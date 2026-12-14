@@ -1,0 +1,20 @@
+{
+  "name": "assesspro-web",
+  "private": true,
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run typecheck",
+    "gen:api": "pnpm --filter @assess/api-client gen"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.0",
+    "typescript": "^5.9.3"
+  }
+}

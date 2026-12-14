@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+var/
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+.env
+*.log
+
+# Source archives kept next to the code in the project folder
+*.zip

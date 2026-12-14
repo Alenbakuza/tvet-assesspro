@@ -1,0 +1,17 @@
+# Sessions and invigilation (FR-AP-EX, FR-AP-IV, FR-AP-AD-02: an invigilator opens only assigned sessions).
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: session
+  rules:
+    - name: exam-officer-manages
+      actions: [create, update, read, import_entries, release, control, extend_over_limit, attend, incident, monitor, readiness]
+      effect: EFFECT_ALLOW
+      roles: [exam_officer]
+    - name: assigned-invigilators
+      actions: [read, control, attend, incident, monitor, readiness]
+      effect: EFFECT_ALLOW
+      roles: [invigilator]
+      condition:
+        match:
+          expr: request.principal.id in request.resource.attr.invigilator_ids

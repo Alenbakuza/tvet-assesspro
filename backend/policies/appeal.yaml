@@ -1,0 +1,21 @@
+# Appeals (FR-AP-AA). Students submit their own; HoD decides; exam officer triages.
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: appeal
+  rules:
+    - name: student-own
+      actions: [submit, view_own]
+      effect: EFFECT_ALLOW
+      roles: [student]
+      condition:
+        match:
+          expr: request.resource.attr.student_id == request.principal.attr.student_id
+    - name: triage
+      actions: [read, triage]
+      effect: EFFECT_ALLOW
+      roles: [hod, exam_officer]
+    - name: hod-decides
+      actions: [assign_remark, decide]
+      effect: EFFECT_ALLOW
+      roles: [hod]

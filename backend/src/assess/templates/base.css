@@ -1,0 +1,10 @@
+@page { size: A4; margin: 18mm 16mm 20mm; @bottom-left { content: string(ref); font: 8pt "DejaVu Sans"; color: #475569; }
+        @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "DejaVu Sans"; color: #475569; } }
+html { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 10.5pt; color: #0F172A; line-height: 1.45; }
+h1 { font-size: 16pt; margin: 0 0 2mm; } h2 { font-size: 12pt; margin: 6mm 0 2mm; border-bottom: 0.6pt solid #CBD5E1; padding-bottom: 1mm; }
+.ref { string-set: ref content(); font-size: 8pt; color: #475569; }
+.muted { color: #475569; } .small { font-size: 8.5pt; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 1.5mm 2mm; border-bottom: 0.4pt solid #E2E8F0; vertical-align: top; }
+th { background: #F1F5F9; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.03em; }
+.brand { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2pt solid #0F766E; padding-bottom: 3mm; margin-bottom: 5mm; }
+.brand .college { font-weight: 700; color: #0F766E; font-size: 11pt; }

@@ -1,0 +1,54 @@
+# Question bank items (FR-AP-QB). Matrix 3.1: lecturers CRU own, moderators and HoDs review and approve.
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: item
+  rules:
+    - name: authors-create-in-own-subjects
+      actions: [create, ai_draft]
+      effect: EFFECT_ALLOW
+      roles: [lecturer]
+      condition:
+        match:
+          expr: request.resource.attr.subject_id in request.principal.attr.subject_ids
+    - name: staff-read-subject-items
+      actions: [read]
+      effect: EFFECT_ALLOW
+      roles: [lecturer, moderator]
+      condition:
+        match:
+          expr: request.resource.attr.subject_id in request.principal.attr.subject_ids
+    - name: hod-read-department-items
+      actions: [read]
+      effect: EFFECT_ALLOW
+      roles: [hod]
+      condition:
+        match:
+          expr: request.resource.attr.department == request.principal.attr.department
+    - name: author-edits-own
+      actions: [update, submit, retire]
+      effect: EFFECT_ALLOW
+      roles: [lecturer]
+      condition:
+        match:
+          all:
+            of:
+              - expr: request.resource.attr.author_id == request.principal.id
+              - expr: request.resource.attr.subject_id in request.principal.attr.subject_ids
+    - name: reviewers-review-and-approve
+      actions: [review, approve, retire]
+      effect: EFFECT_ALLOW
+      roles: [moderator, hod]
+      condition:
+        match:
+          any:
+            of:
+              - expr: request.resource.attr.subject_id in request.principal.attr.subject_ids
+              - expr: request.resource.attr.department == request.principal.attr.department
+    - name: approver-differs-from-author
+      actions: [approve]
+      effect: EFFECT_DENY
+      roles: ["*"]
+      condition:
+        match:
+          expr: request.resource.attr.author_id == request.principal.id

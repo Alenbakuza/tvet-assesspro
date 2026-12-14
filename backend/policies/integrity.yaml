@@ -1,0 +1,18 @@
+# Integrity cases (FR-AP-IV-03..06). Flags can be raised by invigilators, markers and lecturers.
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: integrity_case
+  rules:
+    - name: officer-handles
+      actions: [read, create, update, decide, similarity, review_anomaly]
+      effect: EFFECT_ALLOW
+      roles: [integrity_officer]
+    - name: others-open
+      actions: [create]
+      effect: EFFECT_ALLOW
+      roles: [invigilator, marker, lecturer, exam_officer]
+    - name: lecturers-run-similarity
+      actions: [similarity]
+      effect: EFFECT_ALLOW
+      roles: [lecturer]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Admission letters {{ head.code }}</title>
+<style>
+{% include "base.css" %}
+.letter { page-break-after: always; } .letter:last-child { page-break-after: auto; }
+.grid { display: flex; gap: 8mm; } .grid .qr img { width: 38mm; height: 38mm; }
+dl { display: grid; grid-template-columns: 38mm 1fr; gap: 1.5mm 4mm; margin: 0; } dt { color: #475569; } dd { margin: 0; font-weight: 700; }
+.rules li { margin-bottom: 1mm; }
+</style></head><body>
+{% for l in letters %}
+<section class="letter">
+  <div class="brand"><div><div class="college">{{ college_name }}</div><h1>Examination admission letter</h1></div>
+    <div class="small muted" style="text-align:right"><span class="ref">{{ head.code }} · {{ session.starts_at.strftime("%Y/%m/%d") }}</span></div></div>
+  <div class="grid">
+    <dl>
+      <dt>Student</dt><dd>{{ l.name }}</dd>
+      <dt>Student number</dt><dd>{{ l.student_no }}</dd>
+      <dt>Subject</dt><dd>{{ head.code }} {{ head.subject }}</dd>
+      <dt>Assessment</dt><dd>{{ head.assessment }}</dd>
+      <dt>Date and time</dt><dd>{{ session.starts_at.astimezone(tz).strftime("%A %d %B %Y, %H:%M") if tz else session.starts_at.strftime("%Y/%m/%d %H:%M UTC") }}</dd>
+      <dt>Venue</dt><dd>{{ head.venue }}</dd>
+      <dt>Seat</dt><dd>{{ l.seat_no or "Allocated on arrival" }}</dd>
+      <dt>Candidate code</dt><dd>{{ l.candidate_code }}</dd>
+      {% if l.adjustments %}<dt>Arrangements</dt><dd>{{ l.adjustments }}</dd>{% endif %}
+    </dl>
+    <div class="qr"><img src="{{ l.qr }}" alt="Attendance QR code for {{ l.candidate_code }}"><div class="small muted">Show this at the door</div></div>
+  </div>
+  <h2>On the day</h2>
+  <ul class="rules small">
+    <li>Arrive 30 minutes early with your student card. You will be admitted after an identity check.</li>
+    <li>The invigilator gives you a one-time token to start the exam on your workstation. Do not share it.</li>
+    <li>Your answers save automatically. If your computer fails, raise your hand: you continue on another computer.</li>
+    <li>Phones, smart watches and notes are not allowed unless the instructions say so.</li>
+  </ul>
+</section>
+{% endfor %}
+</body></html>

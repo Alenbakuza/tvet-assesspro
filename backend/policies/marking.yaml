@@ -1,0 +1,28 @@
+# Marking and moderation of marks (FR-AP-MK, FR-AP-MD-03..05, ADR-AP-06).
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: marking_batch
+  rules:
+    - name: create-batches
+      actions: [create, read, overview]
+      effect: EFFECT_ALLOW
+      roles: [exam_officer, hod]
+    - name: moderators
+      actions: [read, moderate, sample]
+      effect: EFFECT_ALLOW
+      roles: [moderator]
+      condition:
+        match:
+          expr: request.resource.attr.subject_id in request.principal.attr.subject_ids
+    - name: external-moderators-assigned
+      actions: [read, moderate]
+      effect: EFFECT_ALLOW
+      roles: [external_moderator]
+      condition:
+        match:
+          expr: request.principal.id in request.resource.attr.moderator_ids
+    - name: hod-resolves-and-adjusts
+      actions: [resolve_discrepancy, adjust, sample]
+      effect: EFFECT_ALLOW
+      roles: [hod]

@@ -1,0 +1,13 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: analytics
+  rules:
+    - name: dashboards
+      actions: [read_assessment, read_overview]
+      effect: EFFECT_ALLOW
+      roles: [hod, exam_officer, analyst, administrator]
+    - name: subject-staff
+      actions: [read_assessment]
+      effect: EFFECT_ALLOW
+      roles: [lecturer, moderator]

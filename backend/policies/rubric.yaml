@@ -1,0 +1,9 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: rubric
+  rules:
+    - name: authors-manage-rubrics
+      actions: [create, read, update]
+      effect: EFFECT_ALLOW
+      roles: [lecturer, moderator, hod]

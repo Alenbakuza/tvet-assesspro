@@ -1,0 +1,10 @@
+{
+  "name": "@assess/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "i18next": "^27.2.0", "react-i18next": "^18.0.3" },
+  "devDependencies": { "@assess/config": "workspace:*", "typescript": "^5.9.3", "react": "^19.2.0", "@types/react": "^19.2.0" }
+}
